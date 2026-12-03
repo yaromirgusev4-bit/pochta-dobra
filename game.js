@@ -1,7 +1,8 @@
 "use strict";
 
-const letters = [
-  {
+// The IDs also identify each letter's artwork and saved progress.
+const letters = {
+  0: {
     title: "Моторчик в ладошках", group: "Животные", icon: "paw",
     left: "Кот", right: "ёнок", place: "Из приюта",
     recording: "letter-01.mp3?v=3", recipient: "Котёнку из приюта",
@@ -10,7 +11,7 @@ const letters = [
     hint: "Мой моторчик мурлычет, а на лапках прячутся маленькие коготки.",
     deed: "Узнай в приюте, чем там кормят малышей. Собери именно такой корм и отвези его вместе со взрослым."
   },
-  {
+  1: {
     title: "Первый звонок", group: "Люди", icon: "person",
     left: "Перво", right: "классник", place: "Из школы",
     recording: "letter-02.mp3?v=3", recipient: "Первокласснику",
@@ -19,7 +20,7 @@ const letters = [
     hint: "Это мой самый первый учебный год.",
     deed: "Предложи новичку вместе пройти от раздевалки до класса и столовой. Спроси, что ему ещё хотелось бы найти в школе."
   },
-  {
+  2: {
     title: "Тень на вырост", group: "Природа", icon: "leaf",
     left: "Саже", right: "нец", place: "Из сквера",
     recording: "letter-03.mp3?v=3", recipient: "Молодому деревцу",
@@ -28,7 +29,7 @@ const letters = [
     hint: "Так называют молодое деревце, которое выращивают для посадки.",
     deed: "Присоединись к тем, кто ухаживает за молодыми деревьями. Узнай у садовника, когда поливать деревце и сколько воды ему нужно."
   },
-  {
+  3: {
     title: "Гостья в жёлтом жилете", group: "Животные", icon: "paw",
     left: "Си", right: "ница", place: "Из сада",
     recording: "letter-04.mp3?v=3", recipient: "Синице",
@@ -37,25 +38,7 @@ const letters = [
     hint: "Я небольшая певчая птица. Моё имя начинается со слога «си».",
     deed: "Зимой подсыпай в кормушку сырые несолёные семечки подсолнечника. Вместе со взрослым регулярно очищай кормушку от шелухи и старого корма."
   },
-  {
-    title: "За дверью напротив", group: "Люди", icon: "person",
-    left: "Со", right: "седка", place: "Из подъезда",
-    recording: "letter-05.mp3?v=3", recipient: "Соседке",
-    weeklyDeed: "Когда встречу соседку с покупками, предложу подержать дверь или помочь с пакетом.",
-    riddle: "Я поселилась в квартире напротив. Наши коврики лежат на одной площадке, а мы каждое утро желаем друг другу доброго дня. Кто я для тебя?",
-    hint: "Мы живём по соседству.",
-    deed: "Когда встретишь её с тяжёлыми покупками, предложи подержать дверь или донести пакет. Дай ей самой выбрать, какая помощь удобна."
-  },
-  {
-    title: "Дом с тысячей историй", group: "Культура", icon: "album",
-    left: "Библио", right: "тека", place: "Из города",
-    recording: "letter-06.mp3?v=3", recipient: "Библиотеке",
-    weeklyDeed: "Предложу библиотекарю сделать закладки для маленьких читателей.",
-    riddle: "У меня на полках спят тысячи историй. Покажи читательский билет, и одну из них можно унести домой. Когда вернёшь её, она отправится к новому читателю. Что я?",
-    hint: "Моих посетителей называют читателями, а книги выдают на время.",
-    deed: "Спроси у библиотекаря, чем помочь перед встречей читателей. Например, можно сделать закладки для гостей или расставить стулья для чтения вслух."
-  },
-  {
+  6: {
     title: "Поводок на вырост", group: "Животные", icon: "paw",
     left: "Ще", right: "нок", place: "Из приюта",
     recording: "letter-07.mp3?v=3", recipient: "Щенку из приюта",
@@ -64,7 +47,7 @@ const letters = [
     hint: "Когда вырасту, стану взрослой собакой.",
     deed: "Спроси в приюте, какие игрушки подходят маленьким собакам. Можно собрать нужные вещи вместе с друзьями и передать сотрудникам."
   },
-  {
+  7: {
     title: "Начало ручья", group: "Природа", icon: "leaf",
     left: "Род", right: "ник", place: "Из леса",
     recording: "letter-08.mp3?v=3", recipient: "Роднику",
@@ -73,11 +56,12 @@ const letters = [
     hint: "Меня ещё называют ключом или природным источником.",
     deed: "Присоединись к уборке у источника вместе со взрослыми. Собери обёртки на берегу, оставляя камни и водные растения на своих местах."
   }
-];
+};
 
-const ids = letters.map((_, index) => index);
+const ids = Object.keys(letters).map(Number);
+const legacyIds = [0, 1, 2, 3, 4, 5, 6, 7];
 const total = ids.length;
-const storageKey = "pochta-dobra:letters:v1";
+const storageKey = "pochta-dobra:letters:v2";
 const byId = id => document.getElementById(id);
 const fullWord = id => letters[id].left + letters[id].right;
 const number = value => String(value).padStart(2, "0");
@@ -103,30 +87,37 @@ function freshGame(order = ids.slice()) {
   return { order, count: 0, stage: "puzzle", choices: makeChoices(order[0]), picks: { left: null, right: null }, hint: false, weeklyChoice: null };
 }
 
-function validList(value, size) {
-  return Array.isArray(value) && value.length === size && new Set(value).size === size && value.every(id => ids.includes(id));
+function validList(value, size, allowed = ids) {
+  return Array.isArray(value) && value.length === size && new Set(value).size === size && value.every(id => allowed.includes(id));
 }
 
 function restoreGame() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (!saved || !validList(saved.order, total) || !Number.isInteger(saved.count) || saved.count < 0 || saved.count > total) return freshGame();
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem("pochta-dobra:letters:v1"));
+    const originalIds = saved?.order?.length === legacyIds.length ? legacyIds : ids;
+    if (!saved || !validList(saved.order, originalIds.length, originalIds) || !Number.isInteger(saved.count) || saved.count < 0 || saved.count > originalIds.length) return freshGame();
     const possibleStages = [];
-    if (saved.count < total) possibleStages.push("puzzle");
+    if (saved.count < originalIds.length) possibleStages.push("puzzle");
     if (saved.count > 0) possibleStages.push("reward");
-    if (saved.count === total) possibleStages.push("done");
+    if (saved.count === originalIds.length) possibleStages.push("done");
     if (!possibleStages.includes(saved.stage)) return freshGame();
-    const index = saved.stage === "puzzle" ? saved.count : saved.count - 1;
-    const answer = saved.order[index];
+
+    // Keep earned stamps and replay order even when the previous letter was retired.
+    const order = saved.order.filter(id => ids.includes(id));
+    const count = saved.order.slice(0, saved.count).filter(id => ids.includes(id)).length;
+    const oldAnswer = saved.order[saved.stage === "puzzle" ? saved.count : saved.count - 1];
+    let stage = saved.stage;
+    if (!ids.includes(oldAnswer)) stage = count === total ? "done" : "puzzle";
+    const answer = order[stage === "puzzle" ? count : count - 1];
     let choices = saved.choices;
-    if (!validList(choices?.left, 3) || !validList(choices?.right, 3) || !choices.left.includes(answer) || !choices.left.every(id => choices.right.includes(id))) choices = makeChoices(answer);
+    if (answer !== oldAnswer || !validList(choices?.left, 3) || !validList(choices?.right, 3) || !choices.left.includes(answer) || !choices.left.every(id => choices.right.includes(id))) choices = makeChoices(answer);
     const picks = { left: null, right: null };
     for (const side of ["left", "right"]) {
-      if (choices[side].includes(saved.picks?.[side])) picks[side] = saved.picks[side];
+      if (answer === oldAnswer && choices[side].includes(saved.picks?.[side])) picks[side] = saved.picks[side];
     }
     const hasWeeklyChoice = ids.includes(saved.weeklyChoice) || saved.weeklyChoice === "declined";
-    const weeklyChoice = saved.stage === "done" && hasWeeklyChoice ? saved.weeklyChoice : null;
-    return { order: saved.order, count: saved.count, stage: saved.stage, choices, picks, hint: saved.hint === true, weeklyChoice };
+    const weeklyChoice = stage === "done" && hasWeeklyChoice ? saved.weeklyChoice : null;
+    return { order, count, stage, choices, picks, hint: answer === oldAnswer && saved.hint === true, weeklyChoice };
   } catch {
     return freshGame();
   }
@@ -227,7 +218,7 @@ function renderWeekly(editing = false) {
   if (!showForm) {
     byId("weekly-stamp").hidden = declined;
     if (!declined) byId("weekly-stamp").innerHTML = stamp(choice, letters[choice].place);
-    byId("weekly-result").textContent = declined ? "Выбор пропущен. Все восемь марок в твоём альбоме." : letters[choice].weeklyDeed;
+    byId("weekly-result").textContent = declined ? "Выбор пропущен. Все марки в твоём альбоме." : letters[choice].weeklyDeed;
   }
 }
 
@@ -497,4 +488,5 @@ window.addEventListener("resize", scheduleLine);
 if ("ResizeObserver" in window) new ResizeObserver(scheduleLine).observe(board);
 if (document.fonts) document.fonts.ready.then(scheduleLine);
 byId("game-layout").hidden = false;
+persist();
 render();
