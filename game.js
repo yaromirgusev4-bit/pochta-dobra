@@ -4,6 +4,8 @@ const letters = [
   {
     title: "Моторчик в ладошках", group: "Животные", icon: "paw",
     left: "Кот", right: "ёнок", place: "Из приюта",
+    recording: "letter-01.mp3", recipient: "Котёнку из приюта",
+    weeklyDeed: "Узнаю, какой корм сейчас нужен котятам в приюте.",
     riddle: "Я легко помещаюсь в двух ладошках, но для клубка я грозный тигр. Почеши меня за ушком — и услышишь, как заработает мой моторчик. Кто я?",
     hint: "Мой моторчик мурлычет, а на лапках прячутся маленькие коготки.",
     deed: "Узнай в приюте, чем там кормят малышей. Собери именно такой корм и отвези его вместе со взрослым."
@@ -11,6 +13,8 @@ const letters = [
   {
     title: "Первый звонок", group: "Люди", icon: "person",
     left: "Перво", right: "классник", place: "Из школы",
+    recording: "letter-02.mp3", recipient: "Первокласснику",
+    weeklyDeed: "Предложу первокласснику показать дорогу от раздевалки до столовой.",
     riddle: "В моём новом портфеле лежит букварь. Вчера я ещё путал классы с этажами, а сегодня впервые сел за парту и вывел в тетради палочки. Кто я?",
     hint: "Это мой самый первый учебный год.",
     deed: "Предложи новичку вместе пройти от раздевалки до класса и столовой. Спроси, что ему ещё хотелось бы найти в школе."
@@ -18,6 +22,8 @@ const letters = [
   {
     title: "Тень на вырост", group: "Природа", icon: "leaf",
     left: "Саже", right: "нец", place: "Из сквера",
+    recording: "letter-03.mp3", recipient: "Молодому деревцу",
+    weeklyDeed: "Спрошу у садовника, когда нужно полить молодое деревце, и предложу помочь.",
     riddle: "Вчера меня привезли из питомника и посадили во дворе. Пока мой ствол тоньше черенка лопаты, но однажды в моей тени поместится целая скамейка. Кто я?",
     hint: "Так называют молодое деревце, которое выращивают для посадки.",
     deed: "Присоединись к тем, кто ухаживает за молодыми деревьями. Узнай у садовника, когда поливать деревце и сколько воды ему нужно."
@@ -25,6 +31,8 @@ const letters = [
   {
     title: "Гостья в жёлтом жилете", group: "Животные", icon: "paw",
     left: "Си", right: "ница", place: "Из сада",
+    recording: "letter-04.mp3", recipient: "Синице",
+    weeklyDeed: "Вместе со взрослым почищу кормушку для птиц.",
     riddle: "На груди у меня жёлтый жилет, на шее — чёрный галстук. Зимой я прилетаю к кормушке и, уцепившись за край, ловко достаю семечку. Кто я?",
     hint: "Я небольшая певчая птица. Моё имя начинается со слога «си».",
     deed: "Зимой подсыпай в кормушку сырые несолёные семечки подсолнечника. Вместе со взрослым регулярно очищай кормушку от шелухи и старого корма."
@@ -32,6 +40,8 @@ const letters = [
   {
     title: "За дверью напротив", group: "Люди", icon: "person",
     left: "Со", right: "седка", place: "Из подъезда",
+    recording: "letter-05.mp3", recipient: "Соседке",
+    weeklyDeed: "Когда встречу соседку с покупками, предложу подержать дверь или помочь с пакетом.",
     riddle: "Я поселилась в квартире напротив. Наши коврики лежат на одной площадке, а мы каждое утро желаем друг другу доброго дня. Кто я для тебя?",
     hint: "Мы живём по соседству.",
     deed: "Когда встретишь её с тяжёлыми покупками, предложи подержать дверь или донести пакет. Дай ей самой выбрать, какая помощь удобна."
@@ -39,6 +49,8 @@ const letters = [
   {
     title: "Дом с тысячей историй", group: "Культура", icon: "album",
     left: "Библио", right: "тека", place: "Из города",
+    recording: "letter-06.mp3", recipient: "Библиотеке",
+    weeklyDeed: "Предложу библиотекарю сделать закладки для маленьких читателей.",
     riddle: "У меня на полках спят тысячи историй. Покажи читательский билет, и одну из них можно унести домой. Когда вернёшь её, она отправится к новому читателю. Что я?",
     hint: "Моих посетителей называют читателями, а книги выдают на время.",
     deed: "Спроси у библиотекаря, чем помочь перед встречей читателей. Например, можно сделать закладки для гостей или расставить стулья для чтения вслух."
@@ -46,6 +58,8 @@ const letters = [
   {
     title: "Поводок на вырост", group: "Животные", icon: "paw",
     left: "Ще", right: "нок", place: "Из приюта",
+    recording: "letter-07.mp3", recipient: "Щенку из приюта",
+    weeklyDeed: "Узнаю в приюте, какие игрушки пригодятся щенкам.",
     riddle: "Стоит поводку звякнуть, как я начинаю вилять всем телом. Лапы у меня ещё великоваты, голос звонкий, а команду «сидеть» я только учусь выполнять. Кто я?",
     hint: "Когда вырасту, стану взрослой собакой.",
     deed: "Спроси в приюте, какие игрушки подходят маленьким собакам. Можно собрать нужные вещи вместе с друзьями и передать сотрудникам."
@@ -53,6 +67,8 @@ const letters = [
   {
     title: "Начало ручья", group: "Природа", icon: "leaf",
     left: "Род", right: "ник", place: "Из леса",
+    recording: "letter-08.mp3", recipient: "Роднику",
+    weeklyDeed: "Узнаю, когда пройдёт уборка у родника, и приглашу взрослого поучаствовать вместе.",
     riddle: "Моя вода долго странствует под землёй. На склоне холма она выбивается наружу холодной струйкой. Отсюда начинает свой путь ручей. Что я?",
     hint: "Меня ещё называют ключом или природным источником.",
     deed: "Присоединись к уборке у источника вместе со взрослыми. Собери обёртки на берегу, оставляя камни и водные растения на своих местах."
@@ -84,7 +100,7 @@ function makeChoices(answer) {
 }
 
 function freshGame(order = ids.slice()) {
-  return { order, count: 0, stage: "puzzle", choices: makeChoices(order[0]), picks: { left: null, right: null }, hint: false };
+  return { order, count: 0, stage: "puzzle", choices: makeChoices(order[0]), picks: { left: null, right: null }, hint: false, weeklyChoice: null };
 }
 
 function validList(value, size) {
@@ -108,7 +124,9 @@ function restoreGame() {
     for (const side of ["left", "right"]) {
       if (choices[side].includes(saved.picks?.[side])) picks[side] = saved.picks[side];
     }
-    return { order: saved.order, count: saved.count, stage: saved.stage, choices, picks, hint: saved.hint === true };
+    const hasWeeklyChoice = ids.includes(saved.weeklyChoice) || saved.weeklyChoice === "declined";
+    const weeklyChoice = saved.stage === "done" && hasWeeklyChoice ? saved.weeklyChoice : null;
+    return { order: saved.order, count: saved.count, stage: saved.stage, choices, picks, hint: saved.hint === true, weeklyChoice };
   } catch {
     return freshGame();
   }
@@ -120,6 +138,8 @@ let lineFrame = 0;
 const dialog = byId("dialog");
 const board = byId("board");
 const ink = byId("thread");
+const narration = byId("letter-audio");
+const weeklySelect = byId("weekly-letter");
 
 function persist() {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* The game also works when storage is disabled. */ }
@@ -136,6 +156,98 @@ function stamp(artId, caption) {
 function activeId() {
   return state.order[state.stage === "puzzle" ? state.count : state.count - 1];
 }
+
+function updateListenControl() {
+  const playing = !narration.paused && !narration.ended;
+  let label = "Послушать письмо";
+  if (playing) label = "Приостановить чтение";
+  else if (narration.currentTime > 0 && !narration.ended && !narration.error) label = "Продолжить чтение";
+  byId("listen-label").textContent = label;
+  byId("listen-icon").setAttribute("href", playing ? "#i-pause" : "#i-listen");
+}
+
+function resetNarration() {
+  if (narration.hasAttribute("src")) {
+    narration.pause();
+    narration.removeAttribute("src");
+    narration.load();
+  }
+  byId("listen-notice").textContent = "";
+  updateListenControl();
+}
+
+function showAudioError() {
+  narration.pause();
+  byId("listen-notice").textContent = "Не удалось воспроизвести письмо. Нажми кнопку ещё раз.";
+  updateListenControl();
+}
+
+byId("listen-button").addEventListener("click", async () => {
+  if (state.stage === "done") return;
+  if (!narration.paused && !narration.ended) {
+    narration.pause();
+    return;
+  }
+  const source = letters[activeId()].recording;
+  byId("listen-notice").textContent = "";
+  if (narration.getAttribute("src") !== source || narration.error) narration.src = source;
+  if (narration.ended) narration.currentTime = 0;
+  try {
+    await narration.play();
+  } catch (error) {
+    if (error.name !== "AbortError" && narration.getAttribute("src") === source) showAudioError();
+  }
+});
+for (const event of ["play", "pause", "ended"]) narration.addEventListener(event, updateListenControl);
+narration.addEventListener("error", () => {
+  if (narration.hasAttribute("src")) showAudioError();
+});
+window.addEventListener("pagehide", () => narration.pause());
+
+for (const id of ids) weeklySelect.add(new Option(letters[id].recipient, String(id)));
+
+function updateWeeklyPreview() {
+  const selected = weeklySelect.value;
+  byId("weekly-preview").textContent = selected ? letters[Number(selected)].weeklyDeed : "";
+  byId("weekly-save").disabled = selected === "";
+}
+
+function renderWeekly(editing = false) {
+  const choice = state.weeklyChoice;
+  const showForm = editing || choice === null;
+  const declined = choice === "declined";
+  byId("weekly-form").hidden = !showForm;
+  byId("weekly-reply").hidden = showForm;
+  byId("weekly-save").hidden = !showForm;
+  byId("weekly-edit").hidden = showForm;
+  byId("weekly-edit").textContent = declined ? "Выбрать дело" : "Изменить выбор";
+  byId("weekly-decline").hidden = !showForm && declined;
+  weeklySelect.value = ids.includes(choice) ? String(choice) : "";
+  updateWeeklyPreview();
+  if (!showForm) {
+    byId("weekly-stamp").hidden = declined;
+    if (!declined) byId("weekly-stamp").innerHTML = stamp(choice, letters[choice].place);
+    byId("weekly-result").textContent = declined ? "Выбор пропущен. Все восемь марок в твоём альбоме." : letters[choice].weeklyDeed;
+  }
+}
+
+function saveWeeklyChoice(choice) {
+  if (state.stage !== "done") return;
+  state.weeklyChoice = choice;
+  persist();
+  renderWeekly();
+  focusReading("weekly-result");
+}
+
+weeklySelect.addEventListener("change", updateWeeklyPreview);
+byId("weekly-save").addEventListener("click", () => {
+  if (weeklySelect.value !== "") saveWeeklyChoice(Number(weeklySelect.value));
+});
+byId("weekly-decline").addEventListener("click", () => saveWeeklyChoice("declined"));
+byId("weekly-edit").addEventListener("click", () => {
+  renderWeekly(true);
+  weeklySelect.focus();
+});
 
 function renderAlbum() {
   byId("score").textContent = state.count + " из " + total;
@@ -248,10 +360,16 @@ function render() {
   byId("puzzle").hidden = !solving;
   byId("reward").hidden = state.stage !== "reward";
   byId("finish").hidden = !finished;
-  document.querySelector(".skip").href = finished ? "#finish-title" : "#letter-title";
+  const skip = document.querySelector(".skip");
+  skip.href = finished ? "#finish-title" : "#letter-title";
+  skip.textContent = finished ? "К итогам" : "К загадке";
   renderAlbum();
   resetFeedback();
-  if (finished) return;
+  resetNarration();
+  if (finished) {
+    renderWeekly();
+    return;
+  }
   const id = activeId();
   const letter = letters[id];
   const index = solving ? state.count + 1 : state.count;
@@ -326,6 +444,7 @@ byId("next-button").addEventListener("click", () => {
 });
 
 function openDialog(html, source) {
+  narration.pause();
   originButton = source;
   byId("dialog-content").innerHTML = html;
   dialog.showModal();
@@ -350,7 +469,7 @@ dialog.addEventListener("close", () => {
 });
 
 byId("how-button").addEventListener("click", event => {
-  openDialog('<h2 id="dialog-title">Как играть</h2><ol class="how-list"><li>Прочитай письмо и догадайся, кто его написал.</li><li>Нажми на начало и конец отгадки. Между половинками появится линия. Чтобы изменить пару, выбери другую половинку.</li><li>Нажми «Проверить». Верная отгадка принесёт марку и откроет идею помощи.</li></ol><p>Если трудно, открой подсказку. Можно пробовать сколько угодно раз.</p><div class="dialog-actions"><button type="button" class="primary-button" data-dismiss>К игре</button></div>', event.currentTarget);
+  openDialog('<h2 id="dialog-title">Как играть</h2><ol class="how-list"><li>Прочитай письмо или нажми «Послушать письмо» и догадайся, кто его написал.</li><li>Нажми на начало и конец отгадки. Между половинками появится линия. Чтобы изменить пару, выбери другую половинку.</li><li>Нажми «Проверить». Верная отгадка принесёт марку и откроет идею помощи.</li></ol><p>Если трудно, открой подсказку. Можно пробовать сколько угодно раз.</p><div class="dialog-actions"><button type="button" class="primary-button" data-dismiss>К игре</button></div>', event.currentTarget);
 });
 
 byId("stamp-grid").addEventListener("click", event => {

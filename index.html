@@ -7,8 +7,8 @@
   <meta name="description" content="Почта добра — бесплатная игра о волонтёрстве. Прочитай восемь писем, соедини половинки слов и узнай, как помочь людям, животным и природе.">
   <title>Кому можно помочь? · Почта добра</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="game.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,6 +23,8 @@
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19.9 3.5c-1.1 5.1 1.2 9.9-3.3 14.1-3.2 2.9-7.5 2.2-10.1-.2-2.7-2.8-2.7-6.7.7-9.2 3.8-3 9-1.9 12.7-4.7ZM4 21c2-3.8 5-7.1 10.1-10"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3 14.4 3 8.9c0-4.9 6.1-6.4 9-2.2 2.9-4.2 9-2.7 9 2.2C21 14.4 12 20 12 20Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
   </svg>
   <a class="skip" href="#letter-title">К загадке</a>
   <header class="masthead">
@@ -54,6 +56,11 @@
             <div class="letter-meta"><span class="letter-count"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span id="letter-number"></span></span><span class="category" id="category"></span></div>
             <h2 tabindex="-1" id="letter-title"></h2>
             <p class="riddle" id="riddle"></p>
+            <button type="button" class="listen-button" id="listen-button" aria-controls="letter-audio">
+              <svg class="icon" aria-hidden="true"><use id="listen-icon" href="#i-listen"/></svg><span id="listen-label">Послушать письмо</span>
+            </button>
+            <audio id="letter-audio" preload="none"></audio>
+            <p class="audio-notice" id="listen-notice" role="status"></p>
           </div>
           <div class="illustration" aria-hidden="true"><div class="illustration-stamp" id="letter-stamp"></div><span class="postal-waves"><i></i><i></i><i></i></span></div>
         </section>
@@ -79,7 +86,24 @@
           <div class="finish-stamp" aria-hidden="true"><span class="stamp"><span class="stamp-face"><span class="art a8"></span><span class="stamp-caption">Почта добра</span></span></span></div>
           <div class="eyebrow"><span aria-hidden="true"></span>8 писем из 8</div>
           <h2 id="finish-title" tabindex="-1">Все марки собраны!</h2>
-          <p>Теперь в твоём альбоме восемь идей для добрых дел. Открой любую марку и выбери, с какого дела хочется начать.</p>
+          <p>Открой любую марку в альбоме, чтобы перечитать совет о помощи.</p>
+          <section class="weekly-card" aria-labelledby="weekly-title">
+            <h3 id="weekly-title"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Моё доброе дело</h3>
+            <div id="weekly-form">
+              <label for="weekly-letter">Если хочешь, выбери одно дело на эту неделю.</label>
+              <select id="weekly-letter"><option value="">Выбери, кому помочь</option></select>
+              <p class="weekly-preview" id="weekly-preview" aria-live="polite"></p>
+            </div>
+            <div class="weekly-reply" id="weekly-reply" hidden>
+              <p id="weekly-result" tabindex="-1"></p>
+              <div class="weekly-stamp" id="weekly-stamp" aria-hidden="true" hidden></div>
+            </div>
+            <div class="weekly-actions">
+              <button type="button" class="primary-button" id="weekly-save" disabled>Выбрать это дело</button>
+              <button type="button" class="secondary-button" id="weekly-edit" hidden>Изменить выбор</button>
+              <button type="button" class="secondary-button" id="weekly-decline">Отказаться</button>
+            </div>
+          </section>
           <button type="button" class="primary-button" id="again-button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Сыграть ещё</button>
         </section>
       </article>
