@@ -55,13 +55,68 @@ const letters = {
     riddle: "Моя вода долго странствует под землёй. На склоне холма она выбивается наружу холодной струйкой. Отсюда начинает свой путь ручей. Что я?",
     hint: "Меня ещё называют ключом или природным источником.",
     deed: "Присоединись к уборке у источника вместе со взрослыми. Собери обёртки на берегу, оставляя камни и водные растения на своих местах."
+  },
+  9: {
+    title: "Колючий клубок", group: "Животные", icon: "paw",
+    left: "Ёж", right: "ик", place: "Из сада",
+    recording: "letter-10.mp3", recipient: "Ёжику",
+    weeklyDeed: "Оставлю в тихом уголке сада сухие листья для укрытия ёжика.",
+    riddle: "Слышишь, кто-то сопит под листьями? Это я ищу жука. Только что у меня были видны нос и четыре лапки. Но рядом хрустнула ветка — и вот перед тобой колючий клубок. Кто я?",
+    hint: "У этого зверька вытянутая мордочка, а на спине растут иголки.",
+    deed: "Оставь в тихом уголке сада кучку сухих листьев. В ней ёжик сможет устроить укрытие."
+  },
+  10: {
+    title: "Соломинка для нектара", group: "Животные", icon: "paw",
+    left: "Ба", right: "бочка", place: "Из цветника",
+    recording: "letter-11.mp3", recipient: "Бабочке",
+    weeklyDeed: "Посажу в школьном цветнике душицу, чтобы у бабочек был нектар.",
+    riddle: "Ещё недавно я была гусеницей и добиралась до обеда пешком. А теперь перелетаю с цветка на цветок! Сяду, разверну тонкий хоботок и пью нектар, как через соломинку. Кто я?",
+    hint: "После превращения из куколки у меня появились четыре крыла с узорами.",
+    deed: "Посади в школьном цветнике душицу. Когда она зацветёт, у бабочек появится угощение."
+  },
+  11: {
+    title: "Куда делся мой хвост?", group: "Животные", icon: "paw",
+    left: "Ля", right: "гушка", place: "От пруда",
+    recording: "letter-12.mp3", recipient: "Лягушке",
+    weeklyDeed: "Покажу друзьям, как наблюдать за головастиками с берега пруда.",
+    riddle: "В детстве я плавала в пруду и рулила длинным хвостом. Потом у меня выросли четыре лапки, а хвост постепенно исчез. Теперь я отталкиваюсь от берега и — плюх! Кто это там сказал «ква»?",
+    hint: "Пока у меня был хвост, меня называли головастиком.",
+    deed: "Оставь икринки и головастиков в пруду. Покажи друзьям, как наблюдать с берега за тем, как у головастиков растут лапки."
+  },
+  12: {
+    title: "Серёжки на ветру", group: "Природа", icon: "leaf",
+    left: "Бе", right: "рёза", place: "Из рощи",
+    recording: "letter-13.mp3", recipient: "Берёзе",
+    weeklyDeed: "Сделаю для школьного двора табличку «Береги кору» и поставлю её рядом с деревом.",
+    riddle: "Представляешь, у меня есть серёжки, а ушей нет! Весной они качаются на моих ветках. Зимой ты тоже меня узнаешь — по белому стволу с тёмными чёрточками. Что я за дерево?",
+    hint: "Верхний белый слой моей коры называют берестой.",
+    deed: "Сделай для школьного двора табличку «Береги кору» и поставь её рядом с деревом."
+  },
+  13: {
+    title: "Небо у ног", group: "Природа", icon: "leaf",
+    left: "Озе", right: "ро", place: "С берега",
+    recording: "letter-14.mp3", recipient: "Озеру",
+    weeklyDeed: "После пикника соберу с берега обёртки, пока ветер не унёс их в воду.",
+    riddle: "Ночью у меня в воде дрожат звёзды. Днём по облаку скользит лодка и оставляет за собой рябь. Берега обнимают меня со всех сторон, а Байкал — мой огромный брат. Что я за водоём?",
+    hint: "На карте я часто выгляжу как голубое пятно. В меня могут впадать реки.",
+    deed: "После пикника собери с берега обёртки, пока ветер не унёс их в воду."
+  },
+  14: {
+    title: "Капля с лепестками", group: "Природа", icon: "leaf",
+    left: "Под", right: "снежник", place: "С опушки",
+    recording: "letter-15.mp3", recipient: "Подснежнику",
+    weeklyDeed: "Сфотографирую первоцветы там, где они растут, для выставки «Весна проснулась».",
+    riddle: "В лесу ещё лежит снег, а я уже высунул зелёный нос. На моём тонком стебельке качается белая капелька. Наклонись поближе — видишь, у этой капельки есть лепестки! Что я за цветок?",
+    hint: "В моём названии спрятался снег, из-под которого я появляюсь весной.",
+    deed: "Сфотографируй первые цветы там, где они растут, и устрой в классе фотовыставку «Весна проснулась»."
   }
 };
 
 const ids = Object.keys(letters).map(Number);
+const sixLetterIds = [0, 1, 2, 3, 6, 7];
 const legacyIds = [0, 1, 2, 3, 4, 5, 6, 7];
 const total = ids.length;
-const storageKey = "pochta-dobra:letters:v2";
+const storageKey = "pochta-dobra:letters:v3";
 const byId = id => document.getElementById(id);
 const fullWord = id => letters[id].left + letters[id].right;
 const number = value => String(value).padStart(2, "0");
@@ -93,21 +148,22 @@ function validList(value, size, allowed = ids) {
 
 function restoreGame() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem("pochta-dobra:letters:v1"));
-    const originalIds = saved?.order?.length === legacyIds.length ? legacyIds : ids;
-    if (!saved || !validList(saved.order, originalIds.length, originalIds) || !Number.isInteger(saved.count) || saved.count < 0 || saved.count > originalIds.length) return freshGame();
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem("pochta-dobra:letters:v2") ?? localStorage.getItem("pochta-dobra:letters:v1"));
+    const originalIds = [ids, sixLetterIds, legacyIds].find(list => validList(saved?.order, list.length, list));
+    if (!originalIds || !Number.isInteger(saved.count) || saved.count < 0 || saved.count > originalIds.length) return freshGame();
     const possibleStages = [];
     if (saved.count < originalIds.length) possibleStages.push("puzzle");
     if (saved.count > 0) possibleStages.push("reward");
     if (saved.count === originalIds.length) possibleStages.push("done");
     if (!possibleStages.includes(saved.stage)) return freshGame();
 
-    // Keep earned stamps and replay order even when the previous letter was retired.
-    const order = saved.order.filter(id => ids.includes(id));
+    // Keep previously earned stamps first. New letters follow the player's old order.
+    const retained = saved.order.filter(id => ids.includes(id));
+    const order = retained.concat(ids.filter(id => !retained.includes(id)));
     const count = saved.order.slice(0, saved.count).filter(id => ids.includes(id)).length;
     const oldAnswer = saved.order[saved.stage === "puzzle" ? saved.count : saved.count - 1];
     let stage = saved.stage;
-    if (!ids.includes(oldAnswer)) stage = count === total ? "done" : "puzzle";
+    if (!ids.includes(oldAnswer) || (stage === "done" && count < total)) stage = count === total ? "done" : "puzzle";
     const answer = order[stage === "puzzle" ? count : count - 1];
     let choices = saved.choices;
     if (answer !== oldAnswer || !validList(choices?.left, 3) || !validList(choices?.right, 3) || !choices.left.includes(answer) || !choices.left.every(id => choices.right.includes(id))) choices = makeChoices(answer);
@@ -116,7 +172,7 @@ function restoreGame() {
       if (answer === oldAnswer && choices[side].includes(saved.picks?.[side])) picks[side] = saved.picks[side];
     }
     const hasWeeklyChoice = ids.includes(saved.weeklyChoice) || saved.weeklyChoice === "declined";
-    const weeklyChoice = stage === "done" && hasWeeklyChoice ? saved.weeklyChoice : null;
+    const weeklyChoice = hasWeeklyChoice ? saved.weeklyChoice : null;
     return { order, count, stage, choices, picks, hint: answer === oldAnswer && saved.hint === true, weeklyChoice };
   } catch {
     return freshGame();
